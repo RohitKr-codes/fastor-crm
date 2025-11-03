@@ -1,0 +1,59 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Fastor CRM APIs",
+  "dateExported": "2025-11-03",
+  "version": "1.0",
+  "requests": [
+    {
+      "name": "Register Employee",
+      "url": "http://localhost:5000/api/auth/register",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Rohit\",\n  \"email\": \"rohit@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Login Employee",
+      "url": "http://localhost:5000/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"rohit@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Submit Enquiry (Public Form)",
+      "url": "http://localhost:5000/api/enquiries",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Client Test\",\n  \"email\": \"client@test.com\",\n  \"message\": \"urgent issue\",\n  \"priority\": \"high\"\n}"
+      }
+    },
+    {
+      "name": "Get Public (Unclaimed) Enquiries",
+      "url": "http://localhost:5000/api/enquiries",
+      "method": "GET",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Claim Enquiry by ID",
+      "url": "http://localhost:5000/api/enquiries/1/assign",
+      "method": "PATCH",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Get My (Private) Enquiries",
+      "url": "http://localhost:5000/api/enquiries/my",
+      "method": "GET",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    }
+  ]
+}
